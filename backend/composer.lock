@@ -1,0 +1,76 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "07059320b394607e15e03f00df64eaba",
+    "packages": [
+        {
+            "name": "getsafepay/sfpy-php",
+            "version": "v0.0.23",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/getsafepay/sfpy-php.git",
+                "reference": "362ec36168ffa2f31cdde6b2eb494a20851ce846"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/getsafepay/sfpy-php/zipball/362ec36168ffa2f31cdde6b2eb494a20851ce846",
+                "reference": "362ec36168ffa2f31cdde6b2eb494a20851ce846",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "php": ">=5.6.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "3.5.0",
+                "phpstan/phpstan": "^1.2",
+                "phpunit/phpunit": "^5.7 || ^9.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Safepay\\": "lib/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Safepay",
+                    "email": "integrations@getsafepay.com"
+                }
+            ],
+            "description": "Safepay PHP Library",
+            "support": {
+                "issues": "https://github.com/getsafepay/sfpy-php/issues",
+                "source": "https://github.com/getsafepay/sfpy-php/tree/v0.0.23"
+            },
+            "time": "2026-06-19T13:25:39+00:00",
+            "published-time": "2026-06-19T13:26:00+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": "^8.2",
+        "ext-curl": "*",
+        "ext-gd": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

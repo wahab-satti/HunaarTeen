@@ -1,0 +1,1 @@
+{"name":"hunaarteen/platform-api","description":"HunarTeen local PHP API","type":"project","require":{"php":"^8.2","ext-curl":"*","ext-gd":"*","ext-json":"*","ext-mbstring":"*","ext-pdo":"*","ext-pdo_mysql":"*","getsafepay/sfpy-php":"^0.0.23"},"autoload":{"psr-4":{"App\\":"app/"}}}

@@ -1,0 +1,17 @@
+backend/.env
+frontend/.env.local
+frontend/.env.*.local
+backend/vendor/
+frontend/node_modules/
+frontend/dist/
+backend/storage/previews/*
+!backend/storage/previews/.gitkeep
+.DS_Store
+Thumbs.db
+.vscode/
+backend/.composer-cache/
+
+docs/assignment4/.pptx-draft/
+docs/HunarTeen_Final_Presentation.validation.json
+docs/assignment4/SRS_v1.1_Addendum.pdf
+docs/assignment4/SDS_v1.1_Addendum.pdf
