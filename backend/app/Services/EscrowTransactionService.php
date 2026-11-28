@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+namespace App\Services;
+use App\Core\{Api,Config};
+use App\Models\{CreativeDesignGig,TechTutoringGig};
+use PDO;
+final class EscrowTransactionService {
+    public function __construct(private PDO $db) {}
+    public function release(int $gigId): void {
+        $this->db->beginTransaction();
+        try {
+            $q=$this->db->prepare("SELECT g.status,g.gig_type,g.budget,t.escrow_status FROM gigs g JOIN transactions t ON t.gig_id=g.id WHERE g.id=? FOR UPDATE");$q->execute([$gigId]);$r=$q->fetch();
+            if(!$r||$r['status']!=='review'||$r['escrow_status']!=='held')Api::fail('A held payment and submitted preview are required before release.',409,'invalid_transition');
+            $budget=(float)$r['budget'];$feePercent=(float)Config::get('PLATFORM_FEE_PERCENT','5');
+            $gig=$r['gig_type']==='tutoring'?new TechTutoringGig($budget,1):new CreativeDesignGig($budget);
+            $payout=$gig->calculatePayout($feePercent);$fee=round($budget-$payout,2);
+            $this->db->prepare("UPDATE transactions SET escrow_status='released',platform_fee=?,payout_amount=? WHERE gig_id=?")->execute([$fee,$payout,$gigId]);
+            $this->db->prepare("UPDATE gigs SET status='completed' WHERE id=?")->execute([$gigId]);
+            $this->db->prepare("UPDATE submissions SET submission_status='approved' WHERE gig_id=? ORDER BY id DESC LIMIT 1")->execute([$gigId]);
+            $this->db->commit();
+        } catch(\Throwable $e){if($this->db->inTransaction())$this->db->rollBack();throw $e;}
+    }
+}
